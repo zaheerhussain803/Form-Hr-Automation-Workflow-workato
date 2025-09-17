@@ -211,9 +211,16 @@
           body: JSON.stringify(data)
         });
 
-        if (response.ok) {
-          alert("✅ Application submitted successfully!");
-          this.reset();
+      if (response.ok) {
+  const formCard = document.querySelector(".form-card");
+  formCard.innerHTML = `
+    <div class="text-center p-4">
+      <h2 class="text-success mb-3">🎉 Your Application has been submitted!</h2>
+      <p>Thank you for applying. We’ll review your details and get back to you soon.</p>
+    </div>
+  `;
+}
+
         } else {
           alert("❌ Submission failed: " + response.status + " " + response.statusText);
         }
@@ -224,3 +231,4 @@
   </script>
 </body>
 </html>
+
